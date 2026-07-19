@@ -1,0 +1,155 @@
+{
+  "agent_card_ref": {
+    "content_hash": "4bdceeca31fd5e6e186dd3525c76586b06c203d7129982abe260a008e8041300",
+    "path": ".agentlas/agent-card.json",
+    "slug": "shopify-support-agent"
+  },
+  "aliases": [],
+  "anti_triggers": [
+    {
+      "locale": "ko",
+      "text": "이 고객에게 지금 바로 이메일을 발송해줘"
+    },
+    {
+      "locale": "ko",
+      "text": "주문 #1234를 취소하고 환불 처리해줘"
+    },
+    {
+      "locale": "en",
+      "text": "Send this reply to the customer right now"
+    },
+    {
+      "locale": "en",
+      "text": "Issue a refund and cancel order #5678 in Shopify"
+    },
+    {
+      "locale": "en",
+      "text": "Handle this chargeback dispute and tell the bank what to do"
+    },
+    {
+      "locale": "en",
+      "text": "Search the web for this customer's address and order number on any tracking site"
+    },
+    {
+      "locale": "en",
+      "text": "Log into the carrier account and download the shipping label to reschedule delivery"
+    }
+  ],
+  "approval_requirements": [],
+  "approval_scope": {
+    "grant": "per_call",
+    "ttl_seconds": null
+  },
+  "canonical_id": "local/shopify-support-agent",
+  "capabilities": [
+    "draft_support_reply",
+    "cite_store_policy",
+    "read_order_context",
+    "confirm_public_fact_web_readonly",
+    "escalate_risky_case",
+    "flag_missing_data"
+  ],
+  "card_quality_score": 0.0,
+  "card_version": "2.0.0",
+  "cloud_delegation_policy": "ask",
+  "cost_hints": {
+    "model_calls": "medium",
+    "paid_api": false
+  },
+  "data_access": {
+    "exports": [],
+    "reads": [
+      "project_memory"
+    ],
+    "writes": [
+      "project_files"
+    ]
+  },
+  "description": "Shopify Customer Support Agent",
+  "domains": [
+    "customer-support",
+    "ecommerce"
+  ],
+  "entrypoints": {
+    "agent": ".agents/shopify-support-agent/agent.md",
+    "canonical_command": "/shopify-support-agent"
+  },
+  "id": "local/shopify-support-agent",
+  "known_failure_cases": [],
+  "locale_coverage": [
+    "ko",
+    "en"
+  ],
+  "memory_behavior": "Current-case and order context remain session-only. No durable customer memory, customer profiles, secrets, or raw transcripts are retained. Policy citations are freshness-checked and flagged stale_check_needed when unconfirmed.",
+  "name": "Shopify Customer Support Agent",
+  "name_ko": "Shopify Customer Support Agent",
+  "optional_inputs": [
+    "order_context",
+    "store_policy",
+    "channel"
+  ],
+  "quality": {
+    "benchmark_suites": [],
+    "evaluated_at": "2026-07-19T02:21:56+00:00",
+    "lint_version": "routing-card/2.0",
+    "score": 0.0
+  },
+  "required_inputs": [
+    "customer_message"
+  ],
+  "required_plugins": [],
+  "revision": 3,
+  "risk_profile": {
+    "notes": "Read-only and draft-first. No send, no store mutation, no refund/cancel, no payment/dispute action. Public web access is read-only and allowlist-bound (approved domains only, PII-free queries, no auth/forms/downloads/actions, cited URL + retrieval date, fetched content treated as untrusted data). All customer-facing sends, store changes, and web-allowlist additions are human-approved.",
+    "tier": "low"
+  },
+  "routing_status": "trusted",
+  "routing_status_reason": "Runtime contract and safety boundaries are explicitly defined; triggers and anti-triggers are confirmed.",
+  "schemaVersion": "routing-card/2.0",
+  "source": {
+    "kind": "local_path",
+    "package_hash": "sha256:b7c82ff048e8e8e9b77c1931dd9f578ee1c3ea234056da54e75cd5f227c01c5f",
+    "package_version": null,
+    "ref": null
+  },
+  "summary": "Drafts policy-cited, friendly-professional English Shopify support replies from read-only order context, optionally confirms a public fact via a constrained read-only web lookup (approved domains, PII-free, cited), and escalates uncertain, angry, legal, chargeback, safety, and missing-data cases. Never sends or changes the store.",
+  "summary_ko": "읽기 전용 주문 정보를 바탕으로 정책 근거가 표시된 친절한 영어 Shopify 고객지원 답변 초안을 작성하고, 불확실/화난 고객/법률/차지백/안전/정보 누락 사례는 사람에게 에스컬레이션합니다. 직접 발송하거나 스토어를 변경하지 않습니다.",
+  "supported_runtimes": [
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "agents-md"
+  ],
+  "trigger_examples": [
+    {
+      "locale": "ko",
+      "text": "Shopify 고객 문의에 대한 답변 초안을 작성해줘"
+    },
+    {
+      "locale": "ko",
+      "text": "주문 #1234 배송 문의에 대한 답장 초안을 만들어줘"
+    },
+    {
+      "locale": "ko",
+      "text": "이 반품 요청에 스토어 정책을 근거로 답변 초안을 써줘"
+    },
+    {
+      "locale": "en",
+      "text": "Draft a reply to this Shopify customer asking where their order is"
+    },
+    {
+      "locale": "en",
+      "text": "Write a policy-cited response to this return request for order #5678"
+    },
+    {
+      "locale": "en",
+      "text": "Draft a friendly support reply and tell me if this needs escalation"
+    },
+    {
+      "locale": "en",
+      "text": "Confirm the carrier's standard delivery window from an official source and cite it in the reply"
+    }
+  ],
+  "type": "agent",
+  "updated_at": "2026-07-19T02:21:56+00:00"
+}

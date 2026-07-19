@@ -1,0 +1,7 @@
+.env
+.env.*
+*.log
+credentials/
+secrets/
+.claude/settings.local.json
+.agentlas/security-scan.json

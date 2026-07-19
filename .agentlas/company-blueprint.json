@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "teamId": "shopify-support-agent",
+  "name": "Shopify Customer Support Agent",
+  "topology": "single-agent",
+  "orchestrator": null,
+  "nodes": [
+    {
+      "id": "shopify-support-agent",
+      "role": "worker",
+      "tier": 1,
+      "path": ".agents/shopify-support-agent/agent.md"
+    }
+  ],
+  "edges": []
+}

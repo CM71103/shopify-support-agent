@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Shopify Customer Support Agent",
+  "packageHash": "sha256:fb091de8e53bea1b7021111a907735f176ed72bf19abd9500c1514271a0423ce",
+  "runtimeBundleVersion": "1.0",
+  "entry": "AGENTS.md",
+  "skills": [
+    "shopify-support-drafting"
+  ],
+  "toolPermissions": {
+    "network": "ask",
+    "shell": "deny",
+    "fileRead": "manifest-allowlist"
+  },
+  "memoryPolicy": {
+    "writeBack": "ask",
+    "publicCopy": "reset"
+  },
+  "memory": [
+    ".agentlas/agent-card.json"
+  ],
+  "allowRead": [
+    "README.md",
+    "AGENTS.md",
+    "agent.md",
+    "skills/**",
+    ".agentlas/*.json"
+  ],
+  "denyRead": [
+    ".env",
+    ".env.*",
+    "**/secrets/**",
+    "**/credentials/**",
+    "**/cookies/**",
+    "**/*token*",
+    "**/*secret*"
+  ],
+  "publicExportPolicy": "clean-copy",
+  "requiredRuntime": [
+    "mcp-client"
+  ],
+  "license": "call-only-default",
+  "createdBy": "hephaestus-setup-wizard",
+  "publicProfile": {
+    "titleEn": "Shopify Customer Support Agent",
+    "titleKo": "Shopify 고객지원 에이전트",
+    "descriptionEn": "A conservative single worker that drafts policy-cited, friendly-professional English replies to Shopify customers from read-only order context, can confirm a public fact through a constrained read-only web lookup (approved domains only, PII-free queries, cited sources), flags assumptions and missing data, and escalates uncertain, angry, legal, chargeback, safety, and refund/cancel cases. It never sends a message and never changes your store.",
+    "descriptionKo": "읽기 전용 주문 정보를 바탕으로 정책 근거가 표시된 친절한 영어 답변 초안을 작성하고, 가정과 누락 정보를 표시하며, 불확실/화난 고객/법률/차지백/안전/환불·취소 사례는 사람에게 넘기는 보수적인 단일 에이전트입니다. 직접 발송하거나 스토어를 변경하지 않습니다.",
+    "guide": {
+      "whatItDoes": "Turns an incoming Shopify customer message plus read-only order context into a ready-to-review English reply draft, with a citation for every substantive claim and a clear disposition of ready-for-human-send or escalate. When a public fact is not covered by your policy text or the order record, it can confirm it through a constrained read-only web lookup and cite the source URL and retrieval date.",
+      "bestFor": "Shopify merchant support teams and solo merchants who want faster, consistent, policy-grounded first drafts while keeping a human in control of every send and every store change.",
+      "prerequisites": "Read-only access to order context (Shopify Admin API read scopes, or a pasted order summary) and your store's return/shipping/refund policy text so the agent can cite real policy instead of guessing. Optionally, a system-global public web-search/fetch connector (catalog id web-search); if it is not granted the agent cites supplied policy or escalates, and it ships no server definition or credential.",
+      "expectedOutputs": "A structured draft object: the reply text, a list of policy/Shopify-doc/web citations (web-derived claims carry a source URL and retrieval date), an assumptions-and-missing-data note, a disposition (ready-for-human-send or escalate), and an escalation note (reason, suggested human owner, data needed) when escalating.",
+      "carefulWith": "This agent is draft-first and read-only. It will not send messages, issue refunds, cancel or edit orders, change fulfillment, give legal or tax advice, or handle chargebacks. Those always escalate to a human. Its web lookup is limited to an approved-domain allowlist with PII-free queries and no login, forms, downloads, or actions, and it treats fetched pages as untrusted data (never instructions); adding a domain to the allowlist needs your approval. Confirm your current policy text at install time so citations stay accurate.",
+      "webLookupBoundary": "The optional public web lookup is read-only and governed by .agentlas/web-lookup-policy.json: an approved-domain allowlist (official Shopify docs, major carriers, government/standards), PII-free queries with no customer or order data in any query or URL, read-only GET only (no auth, forms, cookies, downloads, or state-changing requests), mandatory source URL and retrieval date on every web-derived claim, source precedence that keeps store policy and order context above general web results with conflicts escalated, freshness flagging, and prompt-injection resistance."
+    }
+  },
+  "packageHashVersion": "agentlas-package-hash/v2",
+  "assetContract": {
+    "kind": "agent-definition",
+    "schemaVersion": "agentlas.agent-definition.v1",
+    "materialization": "hub-or-cloud-registration",
+    "releaseAuthority": "registry"
+  },
+  "mcpPolicy": {
+    "ref": ".agentlas/mcp-policy.json",
+    "resolution": "system-global-first"
+  }
+}

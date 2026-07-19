@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Terminal adapter for the Shopify Customer Support Agent.
+# Draft-first and read-only: this worker drafts a policy-cited reply and
+# escalates risky cases. It never sends a message or changes the store.
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+worker="$root/.agents/shopify-support-agent/agent.md"
+
+cat <<EOF
+shopify-support-agent (draft-first, read-only)
+
+Worker contract: $worker
+Canonical command: /shopify-support-agent
+
+Provide the customer message, read-only order context, and store policy text.
+The agent returns a reply draft, citations, assumptions/missing-data, and a
+disposition (ready-for-human-send or escalate). It never sends and never
+changes the store.
+
+Run through the Agentlas runtime, e.g.:
+  agentlas run shopify-support-agent
+
+Arguments passed: $*
+EOF

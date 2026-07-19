@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "shopify-support-agent",
+  "canonicalCommand": "/shopify-support-agent",
+  "commands": [
+    {
+      "runtime": "claude-code",
+      "command": "/shopify-support-agent",
+      "adapterPath": ".claude/commands/shopify-support-agent.md",
+      "globalInstallPath": "~/.claude/commands/shopify-support-agent.md",
+      "scope": "global",
+      "status": "native-slash-command"
+    },
+    {
+      "runtime": "codex",
+      "command": "/shopify-support-agent",
+      "adapterPath": "codex/plugins/shopify-support-agent/commands/shopify-support-agent.md",
+      "globalInstallPath": "Codex plugin install for shopify-support-agent",
+      "scope": "plugin",
+      "status": "plugin-slash-command"
+    },
+    {
+      "runtime": "gemini-cli",
+      "command": "/shopify-support-agent",
+      "adapterPath": "gemini/extension/commands/shopify-support-agent.toml",
+      "globalInstallPath": "gemini extensions install <repo-or-path>",
+      "scope": "global",
+      "status": "extension-custom-command",
+      "notes": "Fallback user command can also be installed at ~/.gemini/commands/shopify-support-agent.toml."
+    },
+    {
+      "runtime": "antigravity",
+      "command": "/shopify-support-agent",
+      "adapterPath": "antigravity/workflows/shopify-support-agent.md",
+      "globalInstallPath": "~/.gemini/antigravity/global_workflows/shopify-support-agent.md",
+      "scope": "global",
+      "status": "workflow-slash-command",
+      "notes": "Project-scope fallback ships at .agents/workflows/shopify-support-agent.md. Antigravity also auto-loads AGENTS.md and .agents/skills/."
+    },
+    {
+      "runtime": "generic-agents-md",
+      "command": "/shopify-support-agent",
+      "adapterPath": "AGENTS.md",
+      "scope": "project",
+      "status": "adapter-command-alias"
+    },
+    {
+      "runtime": "agentlas-terminal",
+      "command": "shopify-support-agent",
+      "adapterPath": "bin/shopify-support-agent",
+      "globalInstallPath": "agentlas run shopify-support-agent",
+      "scope": "terminal",
+      "status": "shell-command"
+    }
+  ],
+  "postCreationUserMessage": {
+    "required": true,
+    "template": "global_commands: Claude Code /shopify-support-agent; Codex /shopify-support-agent; Gemini CLI /shopify-support-agent; Antigravity /shopify-support-agent; Agentlas terminal shopify-support-agent or agentlas run shopify-support-agent"
+  }
+}

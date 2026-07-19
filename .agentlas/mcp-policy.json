@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "agentlas.mcp-policy.v1",
+  "kind": "agentlas-mcp-policy",
+  "registryResolutionOrder": ["system-global", "project-local", "catalog-recommendation"],
+  "consentMode": "one-pass",
+  "serverDefinitionsFromPackage": false,
+  "credentialValuesAllowed": false,
+  "failureIsolation": "per-requirement",
+  "permissionWidening": "ask",
+  "toolSchemaLoading": "selected-tools-only",
+  "skillLoading": "triggered-only",
+  "contextBudget": {
+    "coreMemoryMaxTokens": 150,
+    "experienceRetrievalMaxTokens": 800,
+    "experienceRetrievalMaxItems": 8
+  },
+  "requirements": [
+    {
+      "schemaVersion": "agentlas.mcp-requirement.v1",
+      "kind": "agentlas-mcp-requirement",
+      "requirementId": "shopify-read-context",
+      "catalogId": "shopify",
+      "reason": "Optionally retrieve read-only order, customer, and fulfillment context for support drafts. Read scopes only; no write, refund, cancel, or fulfillment mutation.",
+      "capabilities": ["read_order_context"],
+      "required": false,
+      "requiresKey": false,
+      "priority": 100,
+      "permissions": ["read_orders", "read_customers", "read_fulfillments"],
+      "alternatives": ["pasted-order-summary"],
+      "unavailablePolicy": {
+        "build": "degrade",
+        "rental": "continue-degraded",
+        "execution": "use-alternative"
+      }
+    },
+    {
+      "schemaVersion": "agentlas.mcp-requirement.v1",
+      "kind": "agentlas-mcp-requirement",
+      "requirementId": "public-web-lookup",
+      "catalogId": "web-search",
+      "reason": "Optional read-only public web search and page fetch against an approved-domain allowlist to confirm a public fact a draft cites. PII-free queries; no auth, forms, downloads, or actions; cite source URL and retrieval date.",
+      "capabilities": ["public_web_search", "fetch_public_url"],
+      "required": false,
+      "requiresKey": false,
+      "priority": 60,
+      "permissions": ["read_public_web"],
+      "alternatives": ["cite-supplied-policy-text", "escalate-to-human"],
+      "unavailablePolicy": {
+        "build": "degrade",
+        "rental": "continue-degraded",
+        "execution": "use-alternative"
+      }
+    }
+  ]
+}
